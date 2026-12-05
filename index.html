@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#f6f0e6">
+ <title>Pocket Jesus — Adviento en familia</title>
+ <meta name="description" content="Una experiencia espiritual interactiva para abuelitas y nietos. Lee, reflexiona y juega juntos.">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+ <div class="bg-orb orb-a"></div>
+ <div class="bg-orb orb-b"></div>
+
+ <header class="topbar">
+  <button class="brand" id="homeBtn" aria-label="Inicio">
+   <span class="brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <defs><radialGradient id="lg" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff6bf"/><stop offset="100%" stop-color="#f2c14e"/></radialGradient></defs>
+     <ellipse cx="32" cy="36" rx="18" ry="20" fill="url(#lg)"/>
+     <path d="M32 10 C32 10 24 22 24 30 C24 36 28 40 32 40 C36 40 40 36 40 30 C40 22 32 10 32 10Z" fill="#fff3a8" opacity=".9"/>
+     <circle cx="26" cy="38" r="2.4" fill="#5a3a1a"/><circle cx="38" cy="38" r="2.4" fill="#5a3a1a"/>
+     <circle cx="27" cy="37" r=".8" fill="#fff"/><circle cx="39" cy="37" r=".8" fill="#fff"/>
+     <path d="M28 44 Q32 47 36 44" stroke="#5a3a1a" stroke-width="1.6" stroke-linecap="round"/>
+     <ellipse cx="21" cy="42" rx="3" ry="1.8" fill="#f2a6a0" opacity=".55"/>
+     <ellipse cx="43" cy="42" rx="3" ry="1.8" fill="#f2a6a0" opacity=".55"/>
+     <path d="M32 2 L32 8 M26 4 L38 4" stroke="#f2c14e" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+   </span>
+   <span class="brand-name">Pocket Jesus</span>
+  </button>
+  <div class="top-actions">
+   <button class="chip" id="btnJesus">Pocket Jesus</button>
+   <button class="chip chip-dark" id="btnSatan">Pocket Satan</button>
+  </div>
+ </header>
+
+ <main id="app">
+  <!-- HOME -->
+  <section class="screen active" id="screen-home">
+   <div class="hero">
+    <p class="eyebrow">Diciembre en familia</p>
+    <h1>Un momento pequeño.<br><span class="gold">Una luz grande.</span></h1>
+    <p class="lead">Lecturas cortas, juegos suaves y un compañero que crece cuando compartes con quien quieres. Hecho para abuelitas, nietos y corazones curiosos.</p>
+    <div class="hero-cta">
+     <button class="btn btn-primary" id="goJesus">Entrar a Pocket Jesus</button>
+     <button class="btn btn-ghost" id="goSatan">Ver Pocket Satan</button>
+     <a class="btn btn-ghost" href="#precio">Ver plan ($200/mes)</a>
+    </div>
+    <p class="trust">Texto grande · audio opcional · sin prisa · se comparte por WhatsApp</p>
+   </div>
+
+   <div class="door-grid">
+    <article class="door door-light" id="doorJesus" role="button" tabindex="0">
+     <div class="door-art" aria-hidden="true">
+      <svg viewBox="0 0 180 180" width="180" height="180" fill="none" xmlns="http://www.w3.org/2000/svg">
+       <defs><radialGradient id="g1" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff9cf"/><stop offset="100%" stop-color="#f2c14e"/></radialGradient>
+       <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+       <circle cx="90" cy="95" r="58" fill="#fff3c4" opacity=".45"/>
+       <circle cx="90" cy="95" r="46" fill="#fff6d6" opacity=".6"/>
+       <g filter="url(#glow)"><ellipse cx="90" cy="100" rx="34" ry="38" fill="url(#g1)"/>
+       <path d="M90 50 C90 50 74 72 74 86 C74 98 82 106 90 106 C98 106 106 98 106 86 C106 72 90 50 90 50Z" fill="#fff7bf"/>
+       <circle cx="80" cy="104" r="4" fill="#5a3a1a"/><circle cx="100" cy="104" r="4" fill="#5a3a1a"/>
+       <circle cx="81.5" cy="102.5" r="1.3" fill="#fff"/><circle cx="101.5" cy="102.5" r="1.3" fill="#fff"/>
+       <path d="M84 114 Q90 119 96 114" stroke="#5a3a1a" stroke-width="2.4" stroke-linecap="round"/>
+       <ellipse cx="72" cy="111" rx="5" ry="3" fill="#f2a6a0" opacity=".55"/>
+       <ellipse cx="108" cy="111" rx="5" ry="3" fill="#f2a6a0" opacity=".55"/></g>
+       <path d="M90 30 L90 42 M82 36 L98 36" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/>
+       <g fill="#f2c14e" opacity=".8"><circle cx="38" cy="55" r="2"/><circle cx="145" cy="60" r="2.5"/><circle cx="150" cy="130" r="2"/><circle cx="30" cy="130" r="1.8"/></g>
+      </svg>
+     </div>
+     <p class="door-tag">Para abuelitas y nietos</p>
+     <h2>Pocket Jesus</h2>
+     <p>Un compañero de luz que aprende de la Biblia contigo. Calendario de Adviento, lecturas cortas y juegos de ternura.</p>
+     <span class="door-link">Abrir &rarr;</span>
+    </article>
+
+    <article class="door door-dark" id="doorSatan" role="button" tabindex="0">
+     <div class="door-art" aria-hidden="true">
+      <svg viewBox="0 0 180 180" width="180" height="180" fill="none" xmlns="http://www.w3.org/2000/svg">
+       <defs><radialGradient id="g2" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#b07cff"/><stop offset="100%" stop-color="#4a1f6b"/></radialGradient></defs>
+       <circle cx="90" cy="95" r="58" fill="#2a1238" opacity=".7"/>
+       <circle cx="90" cy="95" r="46" fill="#3a1850" opacity=".7"/>
+       <path d="M58 72 L48 48 L72 62 Z" fill="#6b2f8f"/><path d="M122 72 L132 48 L108 62 Z" fill="#6b2f8f"/>
+       <ellipse cx="90" cy="102" rx="34" ry="36" fill="url(#g2)"/>
+       <circle cx="80" cy="100" r="4.5" fill="#f3eaff"/><circle cx="100" cy="100" r="4.5" fill="#f3eaff"/>
+       <circle cx="81.5" cy="100" r="2.2" fill="#1a0f1f"/><circle cx="101.5" cy="100" r="2.2" fill="#1a0f1f"/>
+       <circle cx="82.5" cy="99" r=".8" fill="#fff"/><circle cx="102.5" cy="99" r=".8" fill="#fff"/>
+       <path d="M82 114 Q90 110 98 114" stroke="#f3eaff" stroke-width="2.2" stroke-linecap="round"/>
+       <path d="M86 118 L88 123 L90 118 L92 123 L94 118" fill="#f3eaff"/>
+       <g fill="#d7b8ff" opacity=".7"><path d="M40 130 L42 124 L44 130 L50 132 L44 134 L42 140 L40 134 L34 132 Z"/><path d="M142 58 L143.5 54 L145 58 L149 59.5 L145 61 L143.5 65 L142 61 L138 59.5 Z"/></g>
+      </svg>
+     </div>
+     <p class="door-tag door-tag-dark">Para adolescentes y adultos</p>
+     <h2>Pocket Satan</h2>
+     <p>Tu lado rebelde, con estilo. Retos de sombra, humor negro suave y un compañero que no te juzga. 18+.</p>
+     <span class="door-link">Abrir &rarr;</span>
+    </article>
+   </div>
+  </section>
+  <!-- JESUS APP -->
+  <section class="screen" id="screen-jesus">
+   <div class="app-header">
+    <button class="back" id="backFromJesus">&larr; Inicio</button>
+    <div class="pill-row">
+     <span class="pill pill-gold">Plan familia $200 MXN/mes</span>
+    </div>
+   </div>
+   <div class="app-layout">
+    <aside class="companion-card">
+     <p class="eyebrow">Tu compañero</p>
+     <div class="companion-stage" id="jesusStage">
+      <div class="halo"></div>
+      <div class="companion-avatar" id="jesusAvatar" aria-label="Luz, tu compañero" role="img"></div>
+      <div class="sparkles" aria-hidden="true" id="jesusSparkles"></div>
+     </div>
+     <h2 class="companion-name">Luz</h2>
+     <p class="companion-mood" id="jesusMood">Tiene ganas de escucharte.</p>
+     <div class="meter"><div class="meter-fill" id="jesusMeter" style="width:12%"></div></div>
+     <p class="meter-label"><span id="jesusLight">12</span> de luz · día <span id="jesusDay">1</span> contigo</p>
+     <div class="companion-actions">
+      <button class="btn btn-primary btn-small" id="jesusPray"> Orar juntos</button>
+      <button class="btn btn-ghost btn-small" id="jesusHug"> Abrazo</button>
+     </div>
+     <p class="companion-note" id="jesusNote">Tip: lee la tarjeta de hoy y Luz crecerá contigo.</p>
+    </aside>
+
+    <div class="main-col">
+     <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-tab="adviento">Calendario</button>
+      <button class="tab" data-tab="lectura">Lectura</button>
+      <button class="tab" data-tab="juegos">Juegos</button>
+      <button class="tab" data-tab="familia">Familia</button>
+     </nav>
+
+     <div class="tab-panel active" id="tab-adviento">
+      <div class="panel-head">
+       <div>
+        <p class="eyebrow">Adviento 2026</p>
+        <h2>Una puerta cada día</h2>
+        <p class="muted">Cada puerta trae una lectura corta, una acción de amor y un juego para el nieto.</p>
+       </div>
+       <div class="progress-pill"><span id="doorsOpen">0</span>/24 abiertas</div>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+     </div>
+
+     <div class="tab-panel" id="tab-lectura">
+      <div class="panel-head">
+       <div>
+        <p class="eyebrow">La Biblia, cerquita</p>
+        <h2>Una palabra para hoy</h2>
+        <p class="muted">Busca por lo que sientes. Texto de la Reina-Valera 1909 (dominio público), explicado en palabras sencillas.</p>
+       </div>
+      </div>
+      <div class="feeling-row" id="feelingRow"></div>
+      <div class="reading-card" id="readingCard">
+       <p class="reading-ref" id="readingRef">Salmos 23:1</p>
+       <p class="reading-text" id="readingText">“Jehová es mi pastor; nada me faltará.”</p>
+       <p class="reading-simple" id="readingSimple">Dios cuida de ti como un pastor cuida de sus ovejas. No te falta lo que de verdad importa.</p>
+       <div class="reading-actions">
+        <button class="btn btn-primary btn-small" id="readingNext">Otra palabra</button>
+        <button class="btn btn-ghost btn-small" id="readingListen"> Escuchar</button>
+        <button class="btn btn-ghost btn-small" id="readingShare">Compartir</button>
+       </div>
+      </div>
+     </div>
+
+     <div class="tab-panel" id="tab-juegos">
+      <div class="panel-head">
+       <div>
+        <p class="eyebrow">Jugar y aprender</p>
+        <h2>Juegos suaves</h2>
+        <p class="muted">Sin prisa, sin perder. Para jugar solo o con la abuela.</p>
+       </div>
+      </div>
+      <div class="games-grid">
+       <article class="game-card" id="gameMemory">
+        <div class="game-icon">️</div>
+        <h3>Memorama de la luz</h3>
+        <p>Encuentra las parejas: amor, paz, fe, alegría.</p>
+        <button class="btn btn-small btn-primary" data-game="memory">Jugar</button>
+       </article>
+       <article class="game-card" id="gameColor">
+        <div class="game-icon"></div>
+        <h3>Colorea el pesebre</h3>
+        <p>Pinta con tus dedos y regala tu dibujo.</p>
+        <button class="btn btn-small btn-primary" data-game="color">Pintar</button>
+       </article>
+       <article class="game-card" id="gameBreath">
+        <div class="game-icon"></div>
+        <h3>Respira con Luz</h3>
+        <p>Una burbuja de calma para cuando el corazón corre.</p>
+        <button class="btn btn-small btn-primary" data-game="breath">Respirar</button>
+       </article>
+      </div>
+      <div class="game-stage" id="gameStage" aria-live="polite"></div>
+     </div>
+
+     <div class="tab-panel" id="tab-familia">
+      <div class="panel-head">
+       <div>
+        <p class="eyebrow">Juntos</p>
+        <h2>Reto de hoy en familia</h2>
+        <p class="muted">Pequeñas cosas que se sienten grandes.</p>
+       </div>
+      </div>
+      <div class="family-card" id="familyCard">
+       <p class="family-big" id="familyPrompt">Pregúntale a tu abuela: “¿Cuál fue un día muy feliz de tu vida?”</p>
+       <div class="reading-actions">
+        <button class="btn btn-primary btn-small" id="familyDone">Lo hicimos</button>
+        <button class="btn btn-ghost btn-small" id="familyNext">Otra idea</button>
+        <button class="btn btn-ghost btn-small" id="familyShare">Mandar por WhatsApp</button>
+       </div>
+      </div>
+      <div class="family-note">
+       <h3>Para la abuelita</h3>
+       <p>No hace falta saber de tecnología. Abre esta página, toca una puerta y lean juntos en voz alta. Luz se encarga de lo demás.</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- SATAN APP -->
+  <section class="screen screen-dark" id="screen-satan">
+   <div class="app-header">
+    <button class="back back-dark" id="backFromSatan">&larr; Inicio</button>
+    <div class="pill-row">
+     <span class="pill pill-red">18+ · sátira/autoayuda edgy</span>
+    </div>
+   </div>
+   <div class="satan-layout">
+    <aside class="companion-card companion-card-dark">
+     <p class="eyebrow eyebrow-red">Tu compañero</p>
+     <div class="companion-stage stage-dark">
+      <div class="halo halo-red"></div>
+      <div class="companion-avatar" id="satanAvatar" aria-label="Luci, tu compañero" role="img"></div>
+     </div>
+     <h2 class="companion-name">Luci</h2>
+     <p class="companion-mood" id="satanMood">No vine a juzgarte. Vine a que seas honesto.</p>
+     <div class="meter meter-red"><div class="meter-fill meter-fill-red" id="satanMeter" style="width:18%"></div></div>
+     <p class="meter-label"><span id="satanFire">18</span> de fuego · nivel <span id="satanLevel">1</span></p>
+     <div class="companion-actions">
+      <button class="btn btn-red btn-small" id="satanRitual"> Ritual</button>
+      <button class="btn btn-ghost-dark btn-small" id="satanSnack"> Chisme</button>
+     </div>
+     <p class="companion-note" id="satanNote">Regla 1: no seas un pendejo. Regla 2: no dejes que te pendejen.</p>
+    </aside>
+
+    <div class="main-col">
+     <div class="panel-dark">
+      <p class="eyebrow eyebrow-red">La palabra de hoy</p>
+      <h2 id="satanCardTitle">Autonomía</h2>
+      <p class="satan-text" id="satanCardText">Nadie viene a salvarte. Esa es la mala noticia. La buena: tampoco necesitas permiso.</p>
+      <p class="satan-sub" id="satanCardSub">Inspirado en filosofía individualista y textos de dominio público. No es consejo profesional.</p>
+      <div class="reading-actions">
+       <button class="btn btn-red btn-small" id="satanNext">Otra carta</button>
+       <button class="btn btn-ghost-dark btn-small" id="satanShare">Compartir</button>
+      </div>
+     </div>
+
+     <div class="panel-dark">
+      <p class="eyebrow eyebrow-red">Retos de sombra</p>
+      <h2>Elige tu pecado favorito</h2>
+      <div class="sins-grid" id="sinsGrid"></div>
+     </div>
+
+     <div class="panel-dark">
+      <p class="eyebrow eyebrow-red">Oráculo del espejo</p>
+      <p class="satan-text" id="oracleText">Toca el oráculo y recibe una pregunta incómoda pero útil.</p>
+      <button class="btn btn-red btn-small" id="oracleBtn">Consultar al espejo</button>
+     </div>
+    </div>
+   </div>
+  </section>
+ </main>
+
+ <!-- MODAL / DAY VIEW -->
+ <div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+   <button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
+   <p class="eyebrow" id="modalDay">Día 1</p>
+   <h2 id="modalTitle">Una luz chiquita</h2>
+   <p class="reading-ref" id="modalRef"></p>
+   <p class="modal-verse" id="modalVerse"></p>
+   <p class="modal-simple" id="modalSimple"></p>
+   <div class="modal-action">
+    <p class="modal-action-label">Acción en familia</p>
+    <p id="modalAction"></p>
+   </div>
+   <div class="modal-action modal-game">
+    <p class="modal-action-label">Mini-juego</p>
+    <p id="modalGame"></p>
+   </div>
+   <div class="reading-actions">
+    <button class="btn btn-primary btn-small" id="modalDone">Lo viví hoy</button>
+    <button class="btn btn-ghost btn-small" id="modalListen"> Escuchar</button>
+    <button class="btn btn-ghost btn-small" id="modalShare">WhatsApp</button>
+   </div>
+  </div>
+ </div>
+
+ <section class="pricing" id="precio">
+  <div class="pricing-inner">
+   <p class="eyebrow">Plan familiar</p>
+   <h2>Un momento de paz, cada día</h2>
+   <p class="lead" style="max-width:620px">Pocket Jesus + calendario de Adviento + juegos en familia + nuevas lecturas cada semana.</p>
+   <div class="price-card">
+    <div class="price-main"><span class="price-currency">$</span><span class="price-amount">200</span><span class="price-mxn">MXN / mes</span></div>
+    <ul class="price-list">
+     <li>Calendario de Adviento interactivo (24 días)</li>
+     <li>Lecturas bíblicas en lenguaje sencillo (RV1909, dominio público)</li>
+     <li>Juegos suaves para abuelita y nietos</li>
+     <li>Pocket Satan incluido (18+, perfil separado)</li>
+     <li>Funciona en celular y tablet · se comparte por WhatsApp</li>
+    </ul>
+    <a class="btn btn-primary" id="whatsBuy" href="https://wa.me/?text=Hola%2C%20quiero%20suscribirme%20a%20Pocket%20Jesus%20(%24200%20MXN%2Fmes)" target="_blank" rel="noopener">Quiero suscribirme por WhatsApp</a>
+    <p class="price-note">MVP en demo. El pago se activa en el siguiente paso (Mercado Pago / Stripe).</p>
+   </div>
+  </div>
+ </section>
+
+ <footer class="footer">
+  <p><strong>Pocket Jesus</strong> · un proyecto de <span class="gold">Slime Legion</span> · hecho con cariño para diciembre.</p>
+  <p class="footer-small">Lecturas bíblicas: Reina-Valera 1909 (dominio público, eBible.org). Pocket Jesus es una experiencia de reflexión y no sustituye consejo pastoral, médico o psicológico. Pocket Satan es sátira/autoayuda para adultos (18+) y no promueve daño real.</p>
+ </footer>
+
+ <script src="app.js"></script>
+</body>
+</html>
