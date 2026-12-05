@@ -304,3 +304,34 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .price-list li { margin-bottom: 10px; }
 .price-note { font-size: .84rem; color: #82786e; margin-top: 14px; margin-bottom: 0; }
 @media (max-width: 700px){ .pricing-inner { padding: 22px; } .price-amount { font-size: 3.2rem; } }
+
+/* Bible reader */
+.bible-controls { display: grid; gap: 12px; margin-bottom: 14px; }
+.bible-input {
+  width: 100%; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line);
+  font: inherit; font-size: 1rem; background: #fff; color: var(--ink);
+}
+.bible-input:focus { outline: 3px solid #f2dfae; border-color: #e8c96a; }
+.bible-selects { display: flex; gap: 10px; flex-wrap: wrap; }
+.bible-select {
+  flex: 1 1 220px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line);
+  background: #fff; font: inherit; color: var(--ink); min-height: 50px;
+}
+.bible-results { margin-bottom: 16px; display: grid; gap: 10px; }
+.bible-result {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+  text-align: left; width: 100%;
+}
+.bible-result:hover { background: #fffaf0; border-color: #ecdca8; }
+.bible-result .r-ref { display:block; font-weight: 800; color: #a06a22; font-size: .86rem; margin-bottom: 4px; }
+.bible-result .r-text { display:block; color: #4f463d; font-size: .96rem; line-height: 1.55; }
+.bible-read-card { padding-top: 22px; }
+.bible-read-head { display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom: 10px; }
+.bible-nav { display:flex; gap:8px; flex-wrap:wrap; }
+.bible-text { font-size: 22px; line-height: 1.8; color: #3a2e1f; max-height: 60vh; overflow: auto; padding-right: 6px; }
+.bible-verse { margin: 0 0 10px; }
+.bible-verse .vnum { color: #b08943; font-weight: 800; font-size: .8em; margin-right: 6px; }
+.bible-size-label { display:inline-flex; align-items:center; gap:8px; font-size:.9rem; color:var(--muted); font-weight:700; }
+.bible-size-label input { width: 130px; }
+.bible-note { font-size: .86rem; color: #82786e; margin-top: 8px; }
+@media (max-width: 700px){ .bible-text{ max-height: 55vh; font-size: 20px; } .bible-select{ flex-basis: 100%; } }

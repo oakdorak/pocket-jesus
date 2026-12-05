@@ -132,6 +132,7 @@
      <nav class="tabs" aria-label="Secciones">
       <button class="tab active" data-tab="adviento">Calendario</button>
       <button class="tab" data-tab="lectura">Lectura</button>
+      <button class="tab" data-tab="biblia">Biblia</button>
       <button class="tab" data-tab="juegos">Juegos</button>
       <button class="tab" data-tab="familia">Familia</button>
      </nav>
@@ -159,12 +160,46 @@
       <div class="feeling-row" id="feelingRow"></div>
       <div class="reading-card" id="readingCard">
        <p class="reading-ref" id="readingRef">Salmos 23:1</p>
-       <p class="reading-text" id="readingText">“Jehová es mi pastor; nada me faltará.”</p>
+       <p class="reading-text" id="readingText">"Jehová es mi pastor; nada me faltará."</p>
        <p class="reading-simple" id="readingSimple">Dios cuida de ti como un pastor cuida de sus ovejas. No te falta lo que de verdad importa.</p>
        <div class="reading-actions">
         <button class="btn btn-primary btn-small" id="readingNext">Otra palabra</button>
-        <button class="btn btn-ghost btn-small" id="readingListen"> Escuchar</button>
+        <button class="btn btn-ghost btn-small" id="readingListen">Escuchar</button>
         <button class="btn btn-ghost btn-small" id="readingShare">Compartir</button>
+       </div>
+      </div>
+     </div>
+
+     <div class="tab-panel" id="tab-biblia">
+      <div class="panel-head">
+       <div>
+        <p class="eyebrow">Biblia completa</p>
+        <h2>Reina-Valera 1909</h2>
+        <p class="muted">Toda la Biblia (66 libros, dominio público). Busca una palabra, elige un libro y lee con letra grande.</p>
+       </div>
+       <div class="progress-pill" id="bibleStatus">66 libros</div>
+      </div>
+      <div class="bible-controls">
+       <input id="bibleSearch" class="bible-input" type="search" placeholder="Buscar palabra (ej. amor, paz, familia, miedo)..." aria-label="Buscar en la Biblia">
+       <div class="bible-selects">
+        <select id="bibleBook" class="bible-select" aria-label="Libro"></select>
+        <select id="bibleChapter" class="bible-select" aria-label="Capitulo"></select>
+       </div>
+      </div>
+      <div id="bibleResults" class="bible-results"></div>
+      <div class="reading-card bible-read-card">
+       <div class="bible-read-head">
+        <p class="reading-ref" id="bibleRef">Génesis 1</p>
+        <div class="bible-nav">
+         <button class="btn btn-ghost btn-small" id="biblePrev">Anterior</button>
+         <button class="btn btn-ghost btn-small" id="bibleNext">Siguiente</button>
+        </div>
+       </div>
+       <div id="bibleText" class="bible-text" aria-live="polite"><p class="muted">Cargando la Biblia...</p></div>
+       <div class="reading-actions">
+        <button class="btn btn-ghost btn-small" id="bibleListen">Escuchar capítulo</button>
+        <button class="btn btn-ghost btn-small" id="bibleShare">Compartir</button>
+        <label class="bible-size-label">Letra <input id="bibleFont" type="range" min="18" max="34" value="22"></label>
        </div>
       </div>
      </div>

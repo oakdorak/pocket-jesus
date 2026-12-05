@@ -483,6 +483,7 @@ function wire(){
   const name = t.dataset.tab;
   $$('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-'+name));
   if(name==='juegos' && !$('#gameStage').innerHTML) showGame('memory');
+  if(name==='biblia') ensureBibleLoaded();
  }));
 
  $('#jesusPray').addEventListener('click', ()=>{
@@ -518,6 +519,22 @@ function wire(){
  $('#satanRitual').addEventListener('click', ()=>{ state.fire = clamp(state.fire+3,0,100); save(); renderSatan(); $('#satanMood').textContent='Ritual completado: bebiste agua y dijiste la verdad. Tremendo.'; });
  $('#satanSnack').addEventListener('click', ()=>{ state.fire = clamp(state.fire+1,0,100); save(); renderSatan(); $('#satanMood').textContent='Chisme recibido. No juzgo. Solo observo con elegancia.'; });
  $('#oracleBtn').addEventListener('click', ()=>{ $('#oracleText').textContent = ORACLE[Math.floor(Math.random()*ORACLE.length)]; state.fire = clamp(state.fire+1,0,100); save(); renderSatan(); });
+
+ // bible
+ const bSearch = $('#bibleSearch');
+ if(bSearch){
+  let t=null;
+  bSearch.addEventListener('input', ()=>{ clearTimeout(t); const v=bSearch.value; t=setTimeout(()=>{ if(BIBLE.index) bibleSearchGlobal(v); }, 450); });
+  bSearch.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); if(BIBLE.index) bibleSearchGlobal(bSearch.value); }});
+ }
+ const bPrev=$('#biblePrev'); if(bPrev) bPrev.addEventListener('click', ()=>bibleAdjacent(-1));
+ const bNext=$('#bibleNext'); if(bNext) bNext.addEventListener('click', ()=>bibleAdjacent(1));
+ const bListen=$('#bibleListen'); if(bListen) bListen.addEventListener('click', ()=>{
+  const text = Array.from($$('#bibleText .bible-verse')).map(p=>p.textContent).join(' ');
+  speak(text.slice(0, 4000));
+ });
+ const bShare=$('#bibleShare'); if(bShare) bShare.addEventListener('click', ()=> shareText('Pocket Jesus · '+$('#bibleRef').textContent+' (RV1909)\n'+location.href));
+ const bFont=$('#bibleFont'); if(bFont) bFont.addEventListener('input', ()=>{ $('#bibleText').style.fontSize = bFont.value+'px'; });
 }
 
 function init(){
@@ -533,3 +550,212 @@ function init(){
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
+/* ---------- BIBLE (RV1909 PD) ---------- */
+const BIBLE = {
+  index: null,
+  books: {},
+  currentBook: 'GEN',
+  currentChapter: 1,
+  loading: false,
+  loaded: false
+};
+
+async function ensureBibleLoaded(){
+  if(BIBLE.loaded || BIBLE.loading) return;
+  BIBLE.loading = true;
+  const status = $('#bibleStatus');
+  try{
+    status.textContent = 'Cargando índice...';
+    const res = await fetch('data/index.json');
+    BIBLE.index = await res.json();
+    fillBibleBooks();
+    BIBLE.loaded = true;
+    status.textContent = '66 libros · RV1909';
+    // default to John 1 or Genesis 1
+    await openBible('JHN', 1);
+  }catch(e){
+    console.error(e);
+    status.textContent = 'No se pudo cargar';
+    $('#bibleText').innerHTML = '<p class="muted">No se pudo cargar la Biblia. Revisa tu conexión.</p>';
+  }finally{
+    BIBLE.loading = false;
+  }
+}
+
+function fillBibleBooks(){
+  const sel = $('#bibleBook');
+  sel.innerHTML = '';
+  const groups = [['Antiguo Testamento','AT'],['Nuevo Testamento','NT']];
+  groups.forEach(([label, t]) => {
+    const og = document.createElement('optgroup');
+    og.label = label;
+    BIBLE.index.filter(b=>b.t===t).forEach(b => {
+      const o = document.createElement('option');
+      o.value = b.id; o.textContent = b.name;
+      og.appendChild(o);
+    });
+    sel.appendChild(og);
+  });
+  sel.value = BIBLE.currentBook;
+  sel.addEventListener('change', ()=>{ BIBLE.currentBook = sel.value; fillBibleChapters(); openBible(BIBLE.currentBook, 1); });
+  fillBibleChapters();
+}
+
+function fillBibleChapters(){
+  const b = BIBLE.index.find(x=>x.id===BIBLE.currentBook);
+  const sel = $('#bibleChapter');
+  sel.innerHTML = '';
+  if(!b) return;
+  for(let i=1;i<=b.c;i++){
+    const o=document.createElement('option'); o.value=String(i); o.textContent='Capítulo '+i; sel.appendChild(o);
+  }
+  sel.value = String(BIBLE.currentChapter);
+  sel.onchange = ()=> openBible(BIBLE.currentBook, Number(sel.value));
+}
+
+async function loadBook(id){
+  if(BIBLE.books[id]) return BIBLE.books[id];
+  const res = await fetch('data/books/'+id+'.json');
+  if(!res.ok) throw new Error('No se pudo cargar '+id);
+  const data = await res.json();
+  BIBLE.books[id]=data;
+  return data;
+}
+
+async function openBible(bookId, chapter){
+  try{
+    BIBLE.currentBook = bookId;
+    BIBLE.currentChapter = chapter;
+    const meta = BIBLE.index.find(x=>x.id===bookId);
+    if(!meta) return;
+    $('#bibleBook').value = bookId;
+    fillBibleChapters();
+    $('#bibleChapter').value = String(chapter);
+    $('#bibleRef').textContent = meta.name + ' ' + chapter;
+    $('#bibleText').innerHTML = '<p class="muted">Cargando capítulo...</p>';
+    const book = await loadBook(bookId);
+    const verses = (book.chapters && book.chapters[String(chapter)]) || [];
+    if(!verses.length){ $('#bibleText').innerHTML = '<p class="muted">No se encontró este capítulo.</p>'; return; }
+    $('#bibleText').innerHTML = verses.map(v => `<p class="bible-verse"><span class="vnum">${v[0]}</span>${escapeHtml(v[1])}</p>`).join('');
+    $('#bibleText').scrollTop = 0;
+  }catch(e){
+    console.error(e);
+    $('#bibleText').innerHTML = '<p class="muted">No se pudo cargar este capítulo.</p>';
+  }
+}
+
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+
+function bibleAdjacent(delta){
+  if(!BIBLE.index) return;
+  const b = BIBLE.index.find(x=>x.id===BIBLE.currentBook);
+  if(!b) return;
+  let ch = BIBLE.currentChapter + delta;
+  let bi = BIBLE.index.findIndex(x=>x.id===BIBLE.currentBook);
+  if(ch < 1){
+    if(bi <= 0) return;
+    const pb = BIBLE.index[bi-1];
+    openBible(pb.id, pb.c); return;
+  }
+  if(ch > b.c){
+    if(bi >= BIBLE.index.length-1) return;
+    const nb = BIBLE.index[bi+1];
+    openBible(nb.id, 1); return;
+  }
+  openBible(BIBLE.currentBook, ch);
+}
+
+function bibleSearch(q){
+  const out = $('#bibleResults');
+  const query = (q||'').trim().toLowerCase();
+  if(query.length < 3){ out.innerHTML = ''; return; }
+  // search loaded books first, then load a few common ones
+  const booksToSearch = Object.keys(BIBLE.books);
+  const results = [];
+  for(const id of booksToSearch){
+    const book = BIBLE.books[id];
+    const meta = BIBLE.index.find(x=>x.id===id);
+    if(!book || !meta) continue;
+    for(const ch of Object.keys(book.chapters)){
+      for(const v of book.chapters[ch]){
+        const txt = String(v[1]);
+        if(txt.toLowerCase().includes(query)){
+          results.push({id, name: meta.name, ch:Number(ch), v:v[0], text:txt});
+          if(results.length >= 25) break;
+        }
+      }
+      if(results.length >= 25) break;
+    }
+    if(results.length >= 25) break;
+  }
+  if(!results.length){
+    out.innerHTML = '<p class="bible-note">Sin resultados en los libros ya abiertos. Abre un libro (por ejemplo Salmos, Mateo, Juan) y vuelve a buscar, o busca otra palabra.</p>';
+    return;
+  }
+  out.innerHTML = results.map(r => {
+    const snippet = highlightSnippet(r.text, query);
+    return `<button class="bible-result" data-b="${r.id}" data-c="${r.ch}">
+      <span class="r-ref">${r.name} ${r.ch}:${r.v}</span>
+      <span class="r-text">${snippet}</span>
+    </button>`;
+  }).join('');
+  $$('.bible-result', out).forEach(btn => btn.addEventListener('click', ()=>{
+    openBible(btn.dataset.b, Number(btn.dataset.c));
+    out.innerHTML = '';
+    $('#bibleSearch').value = '';
+    document.getElementById('tab-biblia').scrollIntoView({behavior:'smooth', block:'start'});
+  }));
+}
+
+function highlightSnippet(text, q){
+  const t = String(text);
+  const i = t.toLowerCase().indexOf(q.toLowerCase());
+  if(i<0) return escapeHtml(t.slice(0,160)) + (t.length>160?'...':'');
+  const start = Math.max(0, i-50);
+  const end = Math.min(t.length, i+q.length+110);
+  const pre = (start>0?'...':'') + escapeHtml(t.slice(start,i));
+  const mid = '<mark>' + escapeHtml(t.slice(i,i+q.length)) + '</mark>';
+  const post = escapeHtml(t.slice(i+q.length,end)) + (end<t.length?'...':'');
+  return pre+mid+post;
+}
+
+async function bibleSearchGlobal(q){
+  const out = $('#bibleResults');
+  const query = (q||'').trim().toLowerCase();
+  if(query.length < 3){ out.innerHTML=''; return; }
+  out.innerHTML = '<p class="bible-note">Buscando en la Biblia...</p>';
+  // prioritize NT + Psalms/Proverbs for speed, then rest if few results
+  const priority = ['PSA','PRO','MAT','MRK','LUK','JHN','ACT','ROM','1CO','GAL','EPH','PHP','JAS','1JN','REV','GEN','EXO','ISA'];
+  const seen = new Set(priority);
+  const order = priority.concat(BIBLE.index.map(b=>b.id).filter(id=>!seen.has(id)));
+  const results = [];
+  for(const id of order){
+    let book;
+    try { book = await loadBook(id); } catch(e){ continue; }
+    const meta = BIBLE.index.find(x=>x.id===id);
+    for(const ch of Object.keys(book.chapters)){
+      for(const v of book.chapters[ch]){
+        const txt = String(v[1]);
+        if(txt.toLowerCase().includes(query)){
+          results.push({id, name: meta.name, ch:Number(ch), v:v[0], text:txt});
+          if(results.length >= 30) break;
+        }
+      }
+      if(results.length >= 30) break;
+    }
+    if(results.length >= 30) break;
+  }
+  if(!results.length){ out.innerHTML = '<p class="bible-note">No encontré esa palabra. Prueba con otra (ej. amor, temor, luz, perdón).</p>'; return; }
+  out.innerHTML = results.map(r => {
+    const snippet = highlightSnippet(r.text, query);
+    return `<button class="bible-result" data-b="${r.id}" data-c="${r.ch}">
+      <span class="r-ref">${r.name} ${r.ch}:${r.v}</span>
+      <span class="r-text">${snippet}</span>
+    </button>`;
+  }).join('');
+  $$('.bible-result', out).forEach(btn => btn.addEventListener('click', ()=>{
+    openBible(btn.dataset.b, Number(btn.dataset.c));
+    out.innerHTML = '';
+  }));
+}
