@@ -168,6 +168,37 @@
         <button class="btn btn-ghost btn-small" id="readingShare">Compartir</button>
        </div>
       </div>
+
+      <div class="chat-card" id="jesusChatCard">
+       <div class="panel-head" style="margin-bottom:10px">
+        <div>
+         <p class="eyebrow">Compañero IA</p>
+         <h2>Habla con Luz</h2>
+         <p class="muted">Cuéntale cómo te sientes. Luz responde con pasajes de la Biblia (RV1909). Si el servidor IA está disponible, usa LLM; si no, responde en modo local.</p>
+        </div>
+        <div class="progress-pill" id="jesusChatMode">modo local</div>
+       </div>
+       <div class="chat-log" id="jesusChatLog" aria-live="polite"></div>
+       <div class="chat-row">
+        <input id="jesusChatInput" class="bible-input chat-input" type="text" placeholder="Ej. Me siento sola / tengo miedo / dame una oración..." aria-label="Mensaje para Luz">
+        <button class="btn btn-primary btn-small" id="jesusChatSend">Enviar</button>
+       </div>
+       <div class="chat-suggest" id="jesusChatSuggest">
+        <button class="feel" data-jq="Me siento triste, dame un versículo">Tristeza</button>
+        <button class="feel" data-jq="Tengo ansiedad, ayúdame a orar">Ansiedad</button>
+        <button class="feel" data-jq="Quiero un mensaje para mi familia">Familia</button>
+        <button class="feel" data-jq="Dame una palabra para dormir en paz">Paz</button>
+       </div>
+       <p class="chat-status" id="jesusChatStatus"></p>
+       <details class="chat-settings">
+        <summary>Ajustes del servidor IA</summary>
+        <p class="muted" style="margin:10px 0 8px">Para respuestas con LLM, pega la URL del servidor Pocket Jesus AI (Tailscale Funnel/Serve).</p>
+        <div class="chat-row">
+         <input id="aiServerInput" class="bible-input chat-input" type="url" placeholder="https://tu-servidor.ts.net" aria-label="URL del servidor IA">
+         <button class="btn btn-ghost btn-small" id="aiServerSave">Guardar</button>
+        </div>
+       </details>
+      </div>
      </div>
 
      <div class="tab-panel" id="tab-biblia">
@@ -320,6 +351,23 @@
        <div id="satanLibText" class="satan-lib-text"></div>
       </div>
      </div>
+
+     <div class="panel-dark">
+      <p class="eyebrow eyebrow-red">Compañero IA</p>
+      <h2>Habla con Luci</h2>
+      <p class="satan-sub">Reflexión adulta (18+). Responde con fuentes públicas (dominio público) y criterio propio. Si configuras el servidor IA, usa LLM; si no, responde en modo local.</p>
+      <div class="chat-log chat-log-dark" id="satanChatLog" aria-live="polite"></div>
+      <div class="chat-row">
+       <input id="satanChatInput" class="bible-input chat-input chat-input-dark" type="text" placeholder="Escribe lo que traes en la cabeza..." aria-label="Mensaje para Luci">
+       <button class="btn btn-red btn-small" id="satanChatSend">Enviar</button>
+      </div>
+      <div class="chat-suggest" id="satanChatSuggest">
+       <button class="feel feel-dark" data-sq="Necesito poner un límite">Poner un límite</button>
+       <button class="feel feel-dark" data-sq="Siento culpa por descansar">Culpa</button>
+       <button class="feel feel-dark" data-sq="Quiero más confianza en mí">Confianza</button>
+      </div>
+      <p class="chat-status" id="satanChatStatus"></p>
+     </div>
     </div>
    </div>
   </section>
@@ -378,3 +426,4 @@
  <script src="app.js"></script>
 </body>
 </html>
+<!-- CHAT PATCH MARKER -->

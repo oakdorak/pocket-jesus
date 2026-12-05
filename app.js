@@ -535,6 +535,41 @@ function wire(){
  });
  const bShare=$('#bibleShare'); if(bShare) bShare.addEventListener('click', ()=> shareText('Pocket Jesus · '+$('#bibleRef').textContent+' (RV1909)\n'+location.href));
  const bFont=$('#bibleFont'); if(bFont) bFont.addEventListener('input', ()=>{ $('#bibleText').style.fontSize = bFont.value+'px'; });
+
+ // AI companion
+ const aiInput = $('#aiServerInput');
+ if(aiInput){ aiInput.value = aiBase(); }
+ const aiSave = $('#aiServerSave');
+ if(aiSave) aiSave.addEventListener('click', ()=>{ setAiBase($('#aiServerInput').value); checkAi(); });
+
+ const jSend = $('#jesusChatSend');
+ const jInput = $('#jesusChatInput');
+ if(jSend) jSend.addEventListener('click', ()=> sendChat('jesus'));
+ if(jInput) jInput.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); sendChat('jesus'); }});
+ $$('#jesusChatSuggest [data-jq]').forEach(b=> b.addEventListener('click', ()=>{ $('#jesusChatInput').value = b.dataset.jq; sendChat('jesus'); }));
+
+ const sSend = $('#satanChatSend');
+ const sInput = $('#satanChatInput');
+ if(sSend) sSend.addEventListener('click', ()=> sendChat('satan'));
+ if(sInput) sInput.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); sendChat('satan'); }});
+ $$('#satanChatSuggest [data-sq]').forEach(b=> b.addEventListener('click', ()=>{ $('#satanChatInput').value = b.dataset.sq; sendChat('satan'); }));
+
+ try{
+  const p = new URLSearchParams(location.search);
+  const api = p.get('api');
+  if(api){ setAiBase(api); }
+ }catch(e){}
+
+ const jLog = $('#jesusChatLog');
+ if(jLog && !jLog.children.length){
+  appendMsg(jLog, 'bot', 'Hola, soy Luz. Cuéntame cómo te sientes o qué necesitas hoy, y te acompaño con una palabra de la Biblia.', [{ref:'Pocket Jesus'}]);
+ }
+ const sLog = $('#satanChatLog');
+ if(sLog && !sLog.children.length){
+  appendMsg(sLog, 'bot', 'Soy Luci. Sin sermones. ¿Qué traes en la cabeza?', [{ref:'Pocket Satan'}]);
+ }
+ updateAiStatus();
+ if(aiBase()) checkAi();
 }
 
 function init(){
@@ -800,4 +835,225 @@ function openSatanItem(idx){
   $('#satanLibText').innerHTML = (item.sections||[]).map(sec =>
     `<h4>${escapeHtml(sec.h)}</h4><p>${escapeHtml(sec.t)}</p>`
   ).join('');
+}
+
+/* ---------- AI COMPANION ---------- */
+const AI = {
+  base: store.get('pj_ai_base', ''),
+  jesusHistory: [],
+  satanHistory: [],
+  online: null
+};
+
+function aiBase(){
+  const b = (AI.base || '').trim().replace(/\/$/, '');
+  return b;
+}
+
+function setAiBase(v){
+  AI.base = (v||'').trim().replace(/\/$/, '');
+  store.set('pj_ai_base', AI.base);
+  AI.online = null;
+  const inp = $('#aiServerInput');
+  if(inp) inp.value = AI.base;
+  updateAiStatus();
+}
+
+async function checkAi(){
+  const base = aiBase();
+  if(!base){ AI.online = false; updateAiStatus(); return false; }
+  try{
+    const r = await fetch(base + '/api/health', {method:'GET'});
+    AI.online = r.ok;
+  }catch(e){ AI.online = false; }
+  updateAiStatus();
+  return AI.online;
+}
+
+function updateAiStatus(){
+  const mode = $('#jesusChatMode');
+  const s1 = $('#jesusChatStatus');
+  const s2 = $('#satanChatStatus');
+  const txt = !aiBase() ? 'Modo local (configura servidor IA para LLM).' : (AI.online ? 'Conectado al servidor IA.' : 'Servidor IA no disponible; usando modo local.');
+  if(mode) mode.textContent = AI.online ? 'IA conectada' : 'modo local';
+  if(s1) s1.textContent = txt;
+  if(s2) s2.textContent = txt;
+}
+
+function appendMsg(logEl, role, text, refs){
+  const d = document.createElement('div');
+  d.className = 'chat-msg ' + (role === 'user' ? 'user' : 'bot');
+  d.textContent = text;
+  if(refs && refs.length){
+    const r = document.createElement('span');
+    r.className = 'chat-ref';
+    r.textContent = refs.map(x=>x.ref).slice(0,3).join(' · ');
+    d.appendChild(r);
+  }
+  logEl.appendChild(d);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+const BIBLE_SYNONYMS = {
+  triste:['triste','tristeza','llanto','llorar','aflig','angust','dolor','consuelo','quebrant','lagrima'],
+  miedo:['miedo','temor','teme','valiente','animo','esfuerz','ampara'],
+  ansiedad:['ansiedad','ansios','afan','congoj','preocup','descanso','paz','quietud'],
+  paz:['paz','quietud','reposo','descanso','calma','sosiego'],
+  amor:['amor','caridad','ama','amado','misericord','bondad'],
+  familia:['hijo','hijos','padre','madre','herman','familia','casa','niet','generacion','juntos'],
+  perdon:['perdon','misericord','culpa','pecad','limpia','arrepent'],
+  esperanza:['esperanza','esper','futuro','promes','confia'],
+  soledad:['solo','sola','desampar','contigo','compañ','acompañ'],
+  enfermedad:['enferm','sana','sanidad','dolor','salud','debil','cuerpo'],
+  muerte:['muerte','morir','luto','resucit','vida','duelo'],
+  gratitud:['gracias','agradec','alaban','gozo','alegr','bendec'],
+  ira:['ira','enojo','enoja','furor','manso','pacien'],
+  fuerza:['fuerza','fortaleza','debil','cansad','aliento','renueva','aguila'],
+  dormir:['dormir','sueño','descanso','reposo','noche','paz'],
+  navidad:['nacido','niño','pesebre','salvador','pastor','belen','maria'],
+  culpa:['culpa','pecad','perdon','limpia','misericord'],
+};
+const PRIORITY_BOOKS = ['PSA','PRO','MAT','LUK','JHN','PHP','ISA','ROM','JAS','1JN','GEN','EXO'];
+
+function expandNeed(q){
+  const ql = (q||'').toLowerCase();
+  const base = ql.replace(/[^a-záéíóúüñ0-9\s]/gi,' ').split(/\s+/).filter(w=>w.length>3);
+  const out = [...base];
+  Object.keys(BIBLE_SYNONYMS).forEach(k => {
+    if(ql.includes(k) || base.some(w=>k.startsWith(w.slice(0,4)) || w.startsWith(k.slice(0,4)))){
+      out.push(...BIBLE_SYNONYMS[k]);
+    }
+  });
+  return Array.from(new Set(out)).slice(0,18);
+}
+
+function scoreText(text, q){
+  const ql=(q||'').toLowerCase();
+  const terms = expandNeed(ql);
+  let s=0;
+  const tl = (text||'').toLowerCase();
+  terms.forEach(w=>{ if(w && tl.includes(w.toLowerCase())) s += (w.length>5?2:1); });
+  if(tl.length>40 && tl.length<220) s += 1;
+  return s;
+}
+
+function bestLocalVerses(message, limit=3){
+  const q = (message||'').toLowerCase();
+  const terms = expandNeed(q);
+  const candidates = [];
+  // curated feelings and days first
+  FEELINGS.forEach(f => {
+    const sc = scoreText((f.text+' '+f.simple+' '+f.label), q);
+    if(sc>0) candidates.push({ref:f.ref, text:f.text, simple:f.simple, score: sc+2, source:'curated'});
+  });
+  DAYS.forEach(d => {
+    const sc = scoreText((d.verse+' '+d.simple+' '+d.ref), q);
+    if(sc>0) candidates.push({ref:d.ref, text:d.verse, simple:d.simple, score: sc+2, source:'curated'});
+  });
+  // loaded bible books
+  Object.values(BIBLE.books||{}).forEach(book => {
+    Object.keys(book.chapters||{}).forEach(ch => {
+      (book.chapters[ch]||[]).forEach(v => {
+        const txt = String(v[1]);
+        const tl = txt.toLowerCase();
+        let sc = 0;
+        terms.forEach(t => { if(tl.includes(t.toLowerCase())) sc += (t.length>5?2:1); });
+        if(sc>0){
+          if(txt.length>40 && txt.length<220) sc += 1;
+          // bonus for priority books
+          const meta = (BIBLE.index||[]).find(x=>x.name===book.name || x.id===book.id);
+          if(meta && PRIORITY_BOOKS.includes(meta.id)) sc += 2;
+          candidates.push({ref: book.name+' '+ch+':'+v[0], text: '“'+txt+'”', simple:'', score: sc, source:'bible'});
+        }
+      });
+    });
+  });
+  candidates.sort((a,b)=>b.score-a.score || a.text.length-b.text.length);
+  const seen=new Set();
+  const out=[];
+  for(const c of candidates){ if(seen.has(c.ref)) continue; seen.add(c.ref); out.push(c); if(out.length>=limit) break; }
+  return out;
+}
+
+async function ensureBooksForNeed(message){
+  if(!BIBLE.index) return;
+  const q=(message||'').toLowerCase();
+  const want = new Set(['PSA','MAT','JHN','PHP','ISA']);
+  if(q.match(/miedo|ansied|angust/)) ['PSA','ISA','JOS','PHP','JHN'].forEach(x=>want.add(x));
+  if(q.match(/trist|sola|solo|dolor|llor/)) ['PSA','MAT','JHN','2CO','ISA'].forEach(x=>want.add(x));
+  if(q.match(/famil|hijo|niet|abuela|casa/)) ['PSA','PRO','COL','EPH','GEN','JOS'].forEach(x=>want.add(x));
+  if(q.match(/paz|dorm|descans/)) ['PSA','PHP','MAT','JHN','NUM'].forEach(x=>want.add(x));
+  if(q.match(/navid|nacimiento|niñ/)) ['LUK','MAT','ISA','JHN'].forEach(x=>want.add(x));
+  if(q.match(/perdon|culpa|pecad/)) ['PSA','1JN','LUK','ROM','ISA'].forEach(x=>want.add(x));
+  if(q.match(/fuerz|cansad|enferm/)) ['ISA','PSA','2CO','PHP','MAT'].forEach(x=>want.add(x));
+  if(q.match(/esperanz|futur/)) ['ROM','JER','PSA','HEB','ISA'].forEach(x=>want.add(x));
+  if(q.match(/enojo|ira/)) ['JAS','PRO','EPH','PSA'].forEach(x=>want.add(x));
+  // load missing (limit to 5 to keep fast)
+  const ids = Array.from(want).filter(id => !BIBLE.books[id]).slice(0,5);
+  for(const id of ids){
+    try { await loadBook(id); } catch(e) { /* ignore */ }
+  }
+}
+
+async function localJesusAnswer(message){
+  // try to load a few relevant books for better local answers
+  try { await ensureBooksForNeed(message); } catch(e){}
+  const top = bestLocalVerses(message, 3);
+  const pick = top[0] || {ref:'Salmos 23:1', text:'“Jehová es mi pastor; nada me faltará.”', simple:'Dios cuida de ti como un pastor cuida de sus ovejas. No te falta lo que de verdad importa.'};
+  const refs = top.length ? top : [pick];
+  const lines = [];
+  lines.push('Te escucho. Aquí tienes una palabra de la Biblia para este momento:');
+  lines.push('');
+  refs.slice(0,2).forEach(r => { lines.push(`${r.ref}: ${r.text}`); });
+  if(pick.simple){ lines.push(''); lines.push(pick.simple); }
+  lines.push('');
+  lines.push('Oración corta: “Dios, acompáñame en esto que siento. Dame paz y claridad. Amén.”');
+  lines.push('(Modo local. Si conectas el servidor IA, te respondo de forma más personal.)');
+  return {reply: lines.join('\n'), refs: refs.slice(0,3).map(r=>({ref:r.ref,text:(r.text||'').slice(0,220)}))};
+}
+
+function localSatanAnswer(message){
+  const q=(message||'').toLowerCase();
+  const items = (SATAN_LIB.data && SATAN_LIB.data.items) || [];
+  let best = null; let bestScore = -1;
+  items.forEach(item => {
+    (item.sections||[]).forEach(sec => {
+      const sc = scoreText((sec.h+' '+sec.t+' '+item.title), q);
+      if(sc>bestScore){ bestScore=sc; best={ref:item.title+' — '+sec.h, text:sec.t}; }
+    });
+  });
+  const fall = SATAN_CARDS[Math.floor(Math.random()*SATAN_CARDS.length)];
+  const pick = bestScore>0 ? best : {ref:'Pocket Satan', text: fall.text};
+  const reply = `${pick.text}\n\nMi toma: no necesitas permiso para cuidarte ni para poner límites. Hazlo con honestidad, no con culpa.\n\n¿Qué pequeña acción harías hoy en tu favor? (Modo local.)`;
+  return {reply, refs:[pick]};
+}
+
+async function sendChat(persona){
+  const isJesus = persona === 'jesus';
+  const input = $(isJesus ? '#jesusChatInput' : '#satanChatInput');
+  const log = $(isJesus ? '#jesusChatLog' : '#satanChatLog');
+  const status = $(isJesus ? '#jesusChatStatus' : '#satanChatStatus');
+  const msg = (input.value||'').trim();
+  if(!msg) return;
+  input.value = '';
+  appendMsg(log, 'user', msg);
+  const history = isJesus ? AI.jesusHistory : AI.satanHistory;
+  history.push({role:'user', content:msg});
+  status.textContent = 'Pensando...';
+  let out = null;
+  const base = aiBase();
+  if(base){
+    try{
+      const r = await fetch(base + '/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({persona, message: msg, history: history.slice(-6)})});
+      if(r.ok){ out = await r.json(); AI.online = true; }
+      else { AI.online = false; }
+    }catch(e){ AI.online = false; }
+  }
+  if(!out || !out.reply){
+    out = isJesus ? await localJesusAnswer(msg) : localSatanAnswer(msg);
+  }
+  history.push({role:'assistant', content:out.reply});
+  appendMsg(log, 'bot', out.reply, out.refs || []);
+  updateAiStatus();
+  if(status.textContent === 'Pensando...') status.textContent = aiBase() ? (AI.online ? 'Conectado al servidor IA.' : 'Servidor IA no disponible; usando modo local.') : 'Modo local.';
 }
