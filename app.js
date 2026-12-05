@@ -464,7 +464,7 @@ function wire(){
  function openSatan(){
   const ok = store.get('pj_age_ok', false);
   if(ok || confirm('Pocket Satan es para mayores de 18 años (sátira/autoayuda edgy). ¿Tienes 18+?')){
-   store.set('pj_age_ok', true); renderSatan(); showScreen('screen-satan');
+   store.set('pj_age_ok', true); renderSatan(); showScreen('screen-satan'); ensureSatanLibrary();
   }
  }
  $('#goSatan').addEventListener('click', openSatan);
@@ -758,4 +758,46 @@ async function bibleSearchGlobal(q){
     openBible(btn.dataset.b, Number(btn.dataset.c));
     out.innerHTML = '';
   }));
+}
+
+/* ---------- SATAN LIBRARY (public domain / original) ---------- */
+const SATAN_LIB = { data: null, loaded: false };
+async function ensureSatanLibrary(){
+  if(SATAN_LIB.loaded) return;
+  try{
+    const res = await fetch('data/satan_library.json');
+    SATAN_LIB.data = await res.json();
+    SATAN_LIB.loaded = true;
+    renderSatanLibrary();
+  }catch(e){
+    console.error(e);
+    const n = $('#satanLibNote');
+    if(n) n.textContent = 'No se pudo cargar la biblioteca.';
+  }
+}
+
+function renderSatanLibrary(){
+  const list = $('#satanLibList');
+  const note = $('#satanLibNote');
+  if(!list || !SATAN_LIB.data) return;
+  if(note) note.textContent = SATAN_LIB.data.note || '';
+  list.innerHTML = '';
+  SATAN_LIB.data.items.forEach((item, idx) => {
+    const b = document.createElement('button');
+    b.className = 'satan-lib-item';
+    b.innerHTML = `<span class="t">${escapeHtml(item.title)}</span><span class="a">${escapeHtml(item.author)}</span>`;
+    b.addEventListener('click', ()=> openSatanItem(idx));
+    list.appendChild(b);
+  });
+  openSatanItem(0);
+}
+
+function openSatanItem(idx){
+  const item = SATAN_LIB.data && SATAN_LIB.data.items[idx];
+  if(!item) return;
+  $('#satanLibTitle').textContent = item.title;
+  $('#satanLibMeta').textContent = item.author + ' · ' + (item.source||'');
+  $('#satanLibText').innerHTML = (item.sections||[]).map(sec =>
+    `<h4>${escapeHtml(sec.h)}</h4><p>${escapeHtml(sec.t)}</p>`
+  ).join('');
 }

@@ -1,0 +1,47 @@
+{
+  "note": "Pocket Satan incluye material de dominio público y contenido original. La Biblia Satánica (Anton LaVey, 1969) es copyright: se guarda solo como referencia privada en Beta y no se publica aquí.",
+  "items": [
+    {
+      "id": "blake",
+      "title": "El matrimonio del cielo y el infierno (selección)",
+      "author": "William Blake (1790, dominio público)",
+      "source": "Dominio público. Selección y traducción breve al español para esta app.",
+      "sections": [
+        {"h":"Proverbios del Infierno (selección)", "t":"El camino del exceso conduce al palacio de la sabiduría.\n\nLa prudencia es una vieja solterona rica y fea cortejada por la incapacidad.\n\nQuien desea pero no actúa, engendra peste.\n\nLa oruga elige las mejores hojas para poner sus huevos; así el sacerdote pone su maldición sobre las alegrías más bellas.\n\nCrea un nido; el pájaro vendrá.\n\nEl exceso de tristeza ríe; el exceso de alegría llora.\n\nEl rugido de leones, el aullido de lobos, la furia del mar tempestuoso y la espada destructora son porciones de eternidad demasiado grandes para el ojo del hombre.\n\nEl zorro condena la trampa, no a sí mismo.\n\nLos júbilos fecundan; los pesares paren.\n\nEl hombre no conoció ni sol ni tierra hasta que no hubo un jardín.\n\nLa eternidad está enamorada de las obras del tiempo."},
+        {"h":"Voz del Diablo (selección)", "t":"El Hombre no tiene un cuerpo distinto de su alma; aquello que llamamos cuerpo es una porción del alma discernida por los cinco sentidos.\n\nLa energía es la única vida y procede del cuerpo; la razón es el límite exterior de la energía.\n\nLa energía es deleite eterno."}
+      ]
+    },
+    {
+      "id": "milton",
+      "title": "Paraíso perdido (selección)",
+      "author": "John Milton (1667, dominio público)",
+      "source": "Dominio público. Selección en traducción clásica al español (dominio público).",
+      "sections": [
+        {"h":"Libro I (fragmento)", "t":"«¿Qué importa dónde, si soy el mismo y soy todo lo que soy?  No seré menos que Aquel a quien el trueno ha hecho más poderoso solo por la fuerza. Aquí al menos seremos libres.\n\nMejor reinar en el infierno que servir en el cielo.»\n\n(Milton pone estas palabras en boca de Satanás como personaje literario: un símbolo de rebeldía, orgullo y consecuencia.)"}
+      ]
+    },
+    {
+      "id": "levi",
+      "title": "Sabiduría esotérica (selección)",
+      "author": "Éliphas Lévi (1854-1861, dominio público)",
+      "source": "Dominio público (obra original del siglo XIX). Paráfrasis/selección breve en español.",
+      "sections": [
+        {"h":"Voluntad y equilibrio", "t":"La voluntad humana, cuando se enfoca y se disciplina, se vuelve una fuerza creativa.\n\nEl equilibrio nace de unir fuerzas opuestas: rigor y misericordia, razón y deseo, acción y descanso.\n\nConócete, atrévete, quiere, calla: cuatro llaves para dominar el caos interior."},
+        {"h":"La sombra", "t":"Lo que temes dentro de ti también te pertenece. Nombrarlo es el primer paso para dejar de ser su esclavo."}
+      ]
+    },
+    {
+      "id": "pocket",
+      "title": "Cartas de bolsillo (original)",
+      "author": "Pocket Satan · Slime Legion",
+      "source": "Contenido original.",
+      "sections": [
+        {"h":"Autonomía", "t":"Nadie viene a salvarte. Esa es la mala noticia. La buena: tampoco necesitas permiso."},
+        {"h":"Límites", "t":"Un ‘no’ claro también es un acto de respeto. La compasión empieza por ti."},
+        {"h":"Deseo", "t":"El deseo no es pecado: es información. Lo que haces con él sí es tu responsabilidad."},
+        {"h":"Sombra", "t":"Tu enojo señala dónde te faltaron al respeto. Tu envidia señala lo que deseas. Escúchalos sin obedecerlos ciegamente."},
+        {"h":"Humor negro suave", "t":"Tomarte en serio es importante. Tomarte demasiado en serio es una prisión."}
+      ]
+    }
+  ]
+}

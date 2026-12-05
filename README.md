@@ -3,8 +3,8 @@
 Demo web/tablet en español para compartir por WhatsApp.
 
 ## Qué incluye
-- Pocket Jesus (nuevo compañero "Luz"): calendario de Adviento (24 días), lecturas RV1909 (dominio público) en lenguaje sencillo, juegos suaves (memorama, colorear, respiración), retos en familia.
-- Pocket Satan (18+, perfil separado, gate de edad): cartas de reflexión individualista, retos de sombra, oráculo. Sin texto de LaVey en el producto.
+- Pocket Jesus (nuevo compañero "Luz"): calendario de Adviento (24 días), lecturas RV1909 (dominio público) en lenguaje sencillo, juegos suaves (memorama, colorear, respiración), retos en familia, y **Biblia completa RV1909** (66 libros) con búsqueda/lector.
+- Pocket Satan (18+, perfil separado, gate de edad): cartas de reflexión individualista, retos de sombra, oráculo y biblioteca de lecturas de **dominio público** (Blake, Milton, Lévi, + notas originales). Sin texto de LaVey en el producto.
 - Precio mostrado: $200 MXN/mes (checkout pendiente: Mercado Pago/Stripe).
 
 ## Correr local

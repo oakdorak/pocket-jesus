@@ -335,3 +335,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bible-size-label input { width: 130px; }
 .bible-note { font-size: .86rem; color: #82786e; margin-top: 8px; }
 @media (max-width: 700px){ .bible-text{ max-height: 55vh; font-size: 20px; } .bible-select{ flex-basis: 100%; } }
+/* satan library */
+.satan-lib-list { display:grid; gap:10px; margin: 14px 0; }
+.satan-lib-item { background:#33233d; border:1px solid #5a3d6e; color:#f2e9f8; border-radius:14px; padding:14px 16px; text-align:left; }
+.satan-lib-item:hover { background:#3f2a4c; }
+.satan-lib-item .t { display:block; font-weight:800; margin-bottom:4px; }
+.satan-lib-item .a { display:block; font-size:.84rem; color:#d2c2df; }
+.satan-lib-reader { margin-top: 10px; border-top: 1px solid #4a3458; padding-top: 16px; }
+.satan-lib-text { font-size: 1rem; line-height: 1.75; color: #f0e4f6; }
+.satan-lib-text h4 { margin: 18px 0 8px; color:#f6eefc; font-family:"Fraunces", Georgia, serif; }
+.satan-lib-text p { white-space: pre-wrap; margin: 0 0 12px; }
+.satan-lib-note { font-size:.84rem; color:#d2c2df; }
